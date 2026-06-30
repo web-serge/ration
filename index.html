@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рацион на неделю · ≈2100 ккал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#36ba5f;
+    --green-dark:#2aa551;
+    --green-deep:#1f8f43;
+    --green-soft:#eaf7ee;
+    --green-tint:#f4faf2;
+    --ink:#1a1a1a;
+    --muted:#74807a;
+    --bg:#f6f8f4;
+    --card:#ffffff;
+    --line:#e9eee6;
+    --radius:20px;
+    --radius-sm:14px;
+    --shadow:0 8px 28px rgba(40,80,50,.08);
+    --shadow-sm:0 4px 14px rgba(40,80,50,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Nunito','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(135deg,#2fae58 0%,#54c97c 100%);
+    color:#fff;
+    padding:46px 20px 58px;
+    text-align:center;
+    border-radius:0 0 30px 30px;
+    box-shadow:var(--shadow);
+  }
+  header.hero h1{margin:0 0 8px;font-size:31px;font-weight:900;letter-spacing:-.4px}
+  header.hero p{margin:0;opacity:.96;font-size:16px;font-weight:600}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .badge{
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;
+  }
+
+  /* INTRO */
+  .note{
+    background:var(--card);margin-top:-28px;border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);position:relative;
+    border-left:5px solid var(--green);
+  }
+  .note strong{color:var(--green-deep)}
+
+  /* MACRO */
+  .macros{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+  .macro{
+    background:var(--card);border-radius:var(--radius-sm);padding:14px 8px;text-align:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .macro .k{font-size:20px;font-weight:800;color:var(--green-deep)}
+  .macro .l{font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+
+  h2.section{
+    font-size:23px;margin:44px 0 18px;display:flex;align-items:center;gap:11px;font-weight:800;
+  }
+  h2.section::before{content:"";width:6px;height:25px;background:var(--green);border-radius:3px;display:inline-block}
+
+  /* DAY CARDS */
+  .day{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    margin-bottom:16px;overflow:hidden;
+  }
+  .day-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 22px;cursor:pointer;user-select:none;
+    background:var(--green-tint);
+  }
+  .day-head h3{margin:0;font-size:18px;font-weight:800}
+  .day-head .kcal{font-size:14px;color:var(--green-deep);font-weight:800;white-space:nowrap}
+  .day-body{padding:4px 18px 14px}
+  .meal{display:flex;gap:13px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+  .meal:first-child{border-top:none}
+  .thumb{
+    width:54px;height:54px;border-radius:12px;object-fit:cover;flex-shrink:0;
+    background:var(--green-soft);box-shadow:var(--shadow-sm);
+  }
+  .meal .txt b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:800}
+  .meal .txt span{font-size:15px}
+
+  /* PANELS */
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+  .panel.green{border-left:5px solid var(--green);background:linear-gradient(90deg,var(--green-soft),#fff)}
+  .panel h3{margin:0 0 12px;font-size:18px;font-weight:800}
+  .panel ul{margin:0;padding-left:20px}
+  .panel li{margin:7px 0}
+
+  .tips-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .tipcard{background:var(--card);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
+  .tipcard .n{
+    font-size:18px;font-weight:900;color:#fff;background:var(--green);
+    min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .tipcard h4{margin:0 0 4px;font-size:16px;font-weight:800}
+  .tipcard p{margin:0;font-size:14px;color:var(--muted)}
+  .btn-more{
+    display:block;margin:16px auto 0;
+    background:var(--green);color:#fff;border:none;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:15px;
+    padding:12px 26px;border-radius:999px;box-shadow:var(--shadow-sm);
+    transition:background .2s;
+  }
+  .btn-more:hover{background:var(--green-dark)}
+  .tipcard.calm{background:linear-gradient(135deg,#e9f3fb 0%,#f2ecfb 100%)}
+  .tipcard.calm .n{background:#7e8bd9}
+
+  /* SHOPPING */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shop{background:var(--card);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);padding:18px 20px}
+  .shop h4{margin:0 0 10px;font-size:15px;color:var(--green-deep);font-weight:800}
+  .shop ul{margin:0;padding-left:18px;font-size:14px}
+  .shop li{margin:5px 0}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-height:1.7}
+
+  @media(max-width:640px){
+    .macros{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    header.hero h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🥗 Рацион на неделю</h1>
+  <p>Мягкий профицит для здорового набора веса · ≈2100 ккал/день</p>
+  <div class="badges">
+    <span class="badge">⚡ Быстро готовить</span>
+    <span class="badge">💚 Простые продукты</span>
+    <span class="badge">🔁 Блюда не повторяются</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    Главное правило: <strong>завтрак — это не обязанность съесть большую тарелку каши, а возможность восполнить те 400–500 ккал, которых сейчас не хватает.</strong>
+    Если утром нет аппетита, не заставляйте себя: возьмите с собой смузи, питьевой йогурт или бутерброд с сыром. Такой вариант переносится легче и помогает постепенно закрыть дефицит калорий.
+  </div>
+
+  <div class="macros">
+    <div class="macro"><div class="k">~2100</div><div class="l">ккал/день</div></div>
+    <div class="macro"><div class="k">~500</div><div class="l">завтрак</div></div>
+    <div class="macro"><div class="k">~300</div><div class="l">перекус</div></div>
+    <div class="macro"><div class="k">~650</div><div class="l">обед</div></div>
+    <div class="macro"><div class="k">~650</div><div class="l">полдник+ужин</div></div>
+  </div>
+
+  <h2 class="section">Меню на 7 дней</h2>
+  <p style="color:var(--muted);margin-top:-8px">Нажмите на день, чтобы свернуть.</p>
+
+  <!-- ПОНЕДЕЛЬНИК -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Понедельник</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/hero.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Овсянка на молоке (60 г хлопьев) + банан + горсть орехов</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/yogurt.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Греческий йогурт 200 г + яблоко</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/mon.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Курица 150 г + рис + салат из огурцов и помидоров с маслом</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/cheese.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>2 цельнозерновых тоста + сыр 40 г</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/thu.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Запечённая рыба 150 г + картофель</span></div></div>
+    </div>
+  </div>
+
+  <!-- ВТОРНИК -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Вторник</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/tue.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>2 яйца + 2 тоста + сыр + помидор</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/yogurt.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Питьевой йогурт + банан</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/turkey.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Индейка 150 г + гречка + тушёные овощи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/fri.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>Творог 150 г + сметана + немного ягод</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/tue.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Омлет из 2 яиц с овощами + кусок хлеба</span></div></div>
+    </div>
+  </div>
+
+  <!-- СРЕДА -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Среда</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/smoothie.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Смузи: молоко + банан + овсянка + горсть орехов (удобно взять с собой)</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/nuts.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Горсть орехов + яблоко</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/wed.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Макароны тв. сортов + говяжий фарш с томатом (болоньезе)</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/yogurt.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>Йогурт 200 г</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/mon.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Куриное бедро 150 г + овощи на сковороде</span></div></div>
+    </div>
+  </div>
+
+  <!-- ЧЕТВЕРГ -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Четверг</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/hero.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Гречневая каша на молоке + 1 яйцо + сыр</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/fri.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Творог 150 г + банан</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/thu.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Рыба 150 г + рис + салат</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/sandwich.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>Ролл / бутерброд с курицей: хлеб + курица + сыр + овощи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/sat.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Тушёная курица 150 г + картофель или овощи</span></div></div>
+    </div>
+  </div>
+
+  <!-- ПЯТНИЦА -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Пятница</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/fri.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Несладкие сырники со сметаной (или творог 200 г) + чай</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/yogurt.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Йогурт + орехи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/turkey.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Индейка 150 г + макароны + овощи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/cheese.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>2 тоста + сыр + помидор</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/tue.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Яичница из 2 яиц + овощной салат</span></div></div>
+    </div>
+  </div>
+
+  <!-- СУББОТА -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Суббота <span style="font-size:13px;color:var(--muted);font-weight:600">· есть время приготовить</span></h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/pancakes.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Кабачковые / куриные оладьи со сметаной + молоко</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/nuts.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Банан + орехи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/sat.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Запечённая курица 150–200 г + картофель + салат</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/fri.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>Творог с фруктами</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/thu.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Рыба или морепродукты + рис</span></div></div>
+    </div>
+  </div>
+
+  <!-- ВОСКРЕСЕНЬЕ -->
+  <div class="day">
+    <div class="day-head" onclick="toggleDay(this)"><h3>Воскресенье</h3><span class="kcal">≈2100 ккал ▾</span></div>
+    <div class="day-body">
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/tue.jpg" alt="" loading="lazy"><div class="txt"><b>Завтрак</b><span>Яичница с овощами + тост + сыр + молоко</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/yogurt.jpg" alt="" loading="lazy"><div class="txt"><b>Перекус</b><span>Йогурт + ягоды</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/sun.jpg" alt="" loading="lazy"><div class="txt"><b>Обед</b><span>Плов с курицей или говядиной + овощи</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/cheese.jpg" alt="" loading="lazy"><div class="txt"><b>Полдник</b><span>Бутерброд с сыром или орехи + фрукт</span></div></div>
+      <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/fri.jpg" alt="" loading="lazy"><div class="txt"><b>Ужин</b><span>Творожная запеканка (можно несладкую) + кефир</span></div></div>
+    </div>
+  </div>
+
+  <!-- БЫСТРЫЕ ВАРИАНТЫ -->
+  <h2 class="section">Быстрые варианты на бегу</h2>
+  <div class="panel green">
+    <h3>🍔 Когда совсем нет времени — это нормально</h3>
+    <p style="margin:0 0 6px">1–2 раза в неделю можно заменить готовку на «уличную» еду — для набора веса это даже в плюс. Правило одно: бери то, где есть <strong>белок</strong> (мясо или курица), а не «пустые» калории вроде картошки фри с колой. И там, где уверена в свежести.</p>
+    <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/sandwich.jpg" alt="" loading="lazy"><div class="txt"><b>Ролл с курицей</b><span>Хлеб + курица + сыр + овощи — отличный быстрый перекус</span></div></div>
+    <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/shawarma.jpg" alt="" loading="lazy"><div class="txt"><b>Шаурма с курицей</b><span>Сытно и быстро; бери, где уверена в качестве</span></div></div>
+    <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/burger.jpg" alt="" loading="lazy"><div class="txt"><b>Бургер</b><span>Лучше с двойной котлетой — больше белка</span></div></div>
+    <div class="meal"><img class="thumb" src="https://raw.githubusercontent.com/web-serge/ration/main/img/wed.jpg" alt="" loading="lazy"><div class="txt"><b>Пицца с мясом + салат</b><span>Кусок-другой пиццы и овощной салат рядом</span></div></div>
+  </div>
+
+  <!-- ЗАГОТОВКИ -->
+  <h2 class="section">Заготовки на неделю</h2>
+  <div class="panel green">
+    <h3>🧑‍🍳 Готовим 2 раза (вс и ср)</h3>
+    <ul>
+      <li>Отварить большую кастрюлю риса и гречки — хватит на 3–4 дня;</li>
+      <li>Запечь сразу 1–1,5 кг курицы или индейки;</li>
+      <li>Сварить 8–10 яиц;</li>
+      <li>Нарезать овощи в контейнеры или купить замороженные смеси;</li>
+      <li>Держать «быстрые калории» под рукой: бананы, орехи, сыр, йогурт, сметана.</li>
+    </ul>
+  </div>
+
+  <!-- ХИТРОСТИ -->
+  <h2 class="section">Хитрости для набора веса</h2>
+  <div class="tips-grid">
+    <div class="tipcard"><div class="n">1</div><div><h4>Калории легче «пить», чем «есть»</h4><p>Молоко вместо воды, смузи, кефир, питьевые йогурты — сотни ккал без чувства тяжести.</p></div></div>
+    <div class="tipcard"><div class="n">2</div><div><h4>Жиры — ваш друг</h4><p>Ложка масла в салат, горсть орехов, сыр, сметана: +100–200 ккал на пару укусов. Идеально при нехватке времени.</p></div></div>
+    <div class="tipcard"><div class="n">3</div><div><h4>Не пропускайте перекусы</h4><p>Именно перекусы (а не объём обеда) закрывают разницу. Орехи и банан в кармане халата — лучший вклад в набор.</p></div></div>
+  </div>
+
+  <div class="tips-grid" id="moreTips" style="display:none;margin-top:14px">
+    <div class="tipcard"><div class="n">4</div><div><h4>Ешьте чаще, а не больше за раз</h4><p>5–6 небольших приёмов пищи переносятся легче, чем 3 огромных, — особенно когда аппетит слабый. Желудок не «протестует», а калории набегают.</p></div></div>
+    <div class="tipcard"><div class="n">5</div><div><h4>Не пейте прямо перед едой</h4><p>Стакан воды или чая перед самой едой и во время неё наполняет желудок и сбивает аппетит. Пейте между приёмами пищи, а не во время.</p></div></div>
+    <div class="tipcard"><div class="n">6</div><div><h4>«Апгрейд» привычной порции</h4><p>Добавляйте калории в то, что уже едите: ложка масла или сметаны в кашу и суп, сыр в макароны, лишнее яйцо в гарнир. Объём почти тот же — калорий больше.</p></div></div>
+    <div class="tipcard"><div class="n">7</div><div><h4>Немного силовых</h4><p>2 короткие тренировки в неделю + достаточно белка помогают набирать мышцы, а не только жир. При активной работе хватит даже простых домашних упражнений.</p></div></div>
+    <div class="tipcard calm"><div class="n">8</div><div><h4>Сон и спокойствие 😏</h4><p>Недосып и стресс глушат аппетит и мешают набору. Нормальный сон — такая же часть набора веса, как и еда.</p></div></div>
+  </div>
+
+  <button class="btn-more" id="moreBtn" onclick="toggleTips()">Показать ещё хитрости ▾</button>
+
+  <!-- ПОКУПКИ -->
+  <h2 class="section">Список покупок на неделю</h2>
+  <div class="cols">
+    <div class="shop">
+      <h4>🥩 Белок</h4>
+      <ul>
+        <li>Курица / индейка — 1,5–2 кг</li>
+        <li>Рыба / морепродукты — 600–800 г</li>
+        <li>Говядина или фарш — 400 г</li>
+        <li>Яйца — 20 шт.</li>
+        <li>Творог — 1–1,5 кг</li>
+        <li>Греческий йогурт — 1–1,5 кг</li>
+        <li>Сыр, кефир, молоко</li>
+      </ul>
+    </div>
+    <div class="shop">
+      <h4>🌾 Крупы и углеводы</h4>
+      <ul>
+        <li>Овсяные хлопья</li>
+        <li>Рис, гречка</li>
+        <li>Макароны тв. сортов</li>
+        <li>Картофель</li>
+        <li>Цельнозерновой хлеб</li>
+      </ul>
+    </div>
+    <div class="shop">
+      <h4>🥑 Полезные жиры</h4>
+      <ul>
+        <li>Оливковое масло</li>
+        <li>Сливочное масло</li>
+        <li>Орехи (грецкие / миндаль)</li>
+        <li>Сметана</li>
+      </ul>
+    </div>
+    <div class="shop">
+      <h4>🥦 Фрукты и овощи</h4>
+      <ul>
+        <li>Бананы, яблоки</li>
+        <li>Сезонные ягоды</li>
+        <li>Огурцы, помидоры, перец</li>
+        <li>Брокколи, морковь</li>
+        <li>Листовая зелень</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Темп набора при таком рационе — примерно 200–400 г в неделю (здоровый диапазон).<br>
+    Если через 2–3 недели вес не сдвинулся — добавьте ещё ~200–300 ккал (например, второй перекус).<br>
+    <em>Это общая рекомендация, а не медицинское назначение.</em>
+    <div style="margin-top:18px;font-size:22px">😘</div>
+  </footer>
+
+</div>
+
+<script>
+  function toggleTips(){
+    const m = document.getElementById('moreTips');
+    const b = document.getElementById('moreBtn');
+    const hidden = m.style.display === 'none';
+    m.style.display = hidden ? 'grid' : 'none';
+    b.textContent = hidden ? 'Свернуть ▴' : 'Показать ещё хитрости ▾';
+  }
+  function setDay(day, open){
+    const body = day.querySelector('.day-body');
+    const arrow = day.querySelector('.kcal');
+    body.style.maxHeight = open ? '700px' : '0px';
+    body.style.opacity = open ? '1' : '0';
+    body.style.paddingTop = open ? '4px' : '0';
+    body.style.paddingBottom = open ? '14px' : '0';
+    arrow.textContent = arrow.textContent.replace(/[▾▴]/, open ? '▾' : '▴');
+  }
+  function toggleDay(head){
+    const day = head.parentElement;
+    const collapsed = day.querySelector('.day-body').style.maxHeight === '0px';
+    setDay(day, collapsed);
+  }
+  const days = document.querySelectorAll('.day');
+  days.forEach(d=>{
+    const body = d.querySelector('.day-body');
+    body.style.overflow='hidden';
+    // сначала свернуть без анимации, чтобы не было «прыжка» при загрузке
+    body.style.maxHeight='0px'; body.style.opacity='0';
+    body.style.paddingTop='0'; body.style.paddingBottom='0';
+    d.querySelector('.kcal').textContent = d.querySelector('.kcal').textContent.replace(/[▾▴]/,'▴');
+  });
+  requestAnimationFrame(()=>{
+    days.forEach(d=> d.querySelector('.day-body').style.transition='max-height .3s ease, opacity .25s ease, padding .3s ease');
+    const todayIdx = (new Date().getDay() + 6) % 7; // 0 = Понедельник
+    if(days[todayIdx]) setDay(days[todayIdx], true);
+  });
+</script>
+
+</body>
+</html>
